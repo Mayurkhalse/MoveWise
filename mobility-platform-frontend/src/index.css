@@ -1,34 +1,47 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap');
 
 @import "tailwindcss";
 
 @theme {
-  --color-paper: #FAFAFA;
+  --color-paper: #F8FAFC;
   --color-surface: #FFFFFF;
-  --color-ink-900: #14161A;
-  --color-ink-600: #4B4F58;
-  --color-ink-300: #9CA0AA;
-  --color-line-200: #E6E7EB;
-  --color-signal-600: #2F5DE3;
-  --color-signal-100: #E8EDFC;
-  --color-safety-600: #E23F3F;
-  --color-confirm-600: #1FAA6D;
-  --color-warn-600: #C9861A;
+  --color-ink-900: #0F172A;
+  --color-ink-600: #475569;
+  --color-ink-300: #94A3B8;
+  --color-line-200: #E2E8F0;
   
-  --font-display: "Outfit", "Cabinet Grotesk", "General Sans", sans-serif;
+  --color-signal-600: #2563EB;
+  --color-signal-700: #1D4ED8;
+  --color-signal-100: #EFF6FF;
+  
+  --color-freight-600: #0D9488;
+  --color-freight-100: #CCFBF1;
+  
+  --color-safety-600: #DC2626;
+  --color-safety-100: #FEE2E2;
+  
+  --color-confirm-600: #059669;
+  --color-confirm-100: #D1FAE5;
+  
+  --color-warn-600: #D97706;
+  --color-warn-100: #FEF3C7;
+  
+  --font-display: "Outfit", sans-serif;
   --font-sans: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
   
-  --shadow-card: 0 1px 2px rgba(20,22,26,0.04), 0 4px 12px rgba(20,22,26,0.06);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 2px 6px -1px rgba(15, 23, 42, 0.03);
+  --shadow-hover: 0 12px 30px -4px rgba(37, 99, 235, 0.12), 0 4px 12px -2px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 0 25px rgba(37, 99, 235, 0.25);
 }
 
 @utility route-line-dashed {
-  stroke-dasharray: 6, 6;
-  animation: dash-flow 25s linear infinite;
+  stroke-dasharray: 8, 8;
+  animation: dash-flow 20s linear infinite;
 }
 
 @utility route-draw {
@@ -38,19 +51,49 @@
 }
 
 @utility shimmer {
-  background: linear-gradient(90deg, #E6E7EB 25%, #FAFAFA 50%, #E6E7EB 75%);
+  background: linear-gradient(90deg, #E2E8F0 25%, #F8FAFC 50%, #E2E8F0 75%);
   background-size: 200% 100%;
   animation: loading-shimmer 1.5s infinite;
 }
 
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+@utility glass-dark {
+  background: rgba(15, 23, 42, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
 @layer base {
   body {
-    @apply bg-paper text-ink-900 font-sans antialiased;
+    @apply bg-slate-50 text-slate-900 font-sans antialiased selection:bg-blue-500 selection:text-white;
   }
 
   *:focus-visible {
-    outline: 2px solid #2F5DE3;
+    outline: 2px solid #2563EB;
     outline-offset: 2px;
+  }
+
+  /* Custom Scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #F1F5F9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #CBD5E1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94A3B8;
   }
 }
 
@@ -73,4 +116,33 @@
   to {
     stroke-dashoffset: 0;
   }
+}
+
+/* Leaflet Custom Map Styling */
+.leaflet-container {
+  font-family: 'Inter', sans-serif !important;
+  border-radius: 0.75rem;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+  padding: 4px !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.leaflet-popup-content {
+  margin: 10px 14px !important;
+  line-height: 1.4 !important;
+}
+
+.custom-map-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  color: white;
+  font-weight: bold;
+  font-size: 14px;
 }

@@ -6,6 +6,7 @@ from app.modules.users.service import get_contacts, create_contact, remove_conta
 router = APIRouter(prefix="/users", tags=["Users"])
 
 @router.get("/me")
+@router.get("/profile")
 async def get_me(current_user=Depends(get_current_user)):
     return current_user
 
